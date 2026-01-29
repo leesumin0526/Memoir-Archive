@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="globals3.css" />
+    <link rel="stylesheet" href="styleguide.css" />
+    <link rel="stylesheet" href="style3.css" />
+    <title>Gallery</title>
+</head>
+<body>
+<header style="background-color: #ED7440; padding: 10px 40px; display: flex; align-items: center; justify-content: space-between;">
+    <div style="font-size: 28px; font-weight: bold; color: white;">Memoir Archive</div>
+    <nav>
+        <button style="margin-right: 10px; padding: 8px 16px; font-size: 16px; border: none; background: white; color: #ED7440; border-radius: 4px; cursor: pointer;"
+                onclick="window.location.href='index.html'">Logout</button>
+        <button style="margin-right: 10px; padding: 8px 16px; font-size: 16px; border: none; background: white; color: #ED7440; border-radius: 4px; cursor: pointer;"
+                onclick="window.location.href='gallery.html'">Gallery</button>
+        <button style="padding: 8px 16px; font-size: 16px; border: none; background: white; color: #ED7440; border-radius: 4px; cursor: pointer;"
+                onclick="window.location.href='upload.html'">Upload</button>
+    </nav>
+</header>
+<main class="result">
+    <section class="result-container">
+        <div class="background-circle">
+            <div class="small-circle"></div>
+        </div>
+        <div class="content-wrapper">
+            <img class="decorative-shape" src="img/subtract.svg" alt="" aria-hidden="true" />
+            <div class="result-content">
+                <h1 class="result-title">Gallery</h1>
+                <ul class="file-list" id="keywordList">
+                    <!-- 여기에 키워드 아이템들이 추가됨 -->
+                </ul>
+            </div>
+        </div>
+        <div class="decorative-shapes">
+            <img class="shape-1" src="img/polygon-1.svg" alt="" aria-hidden="true" />
+            <img class="shape-2" src="img/polygon-2.svg" alt="" aria-hidden="true" />
+            <img class="shape-3" src="img/polygon-3.svg" alt="" aria-hidden="true" />
+        </div>
+    </section>
+</main>
+
+<script>
+    async function loadGallery() {
+        try {
+            const res = await fetch('http://localhost:8080/api/images/all-keywords', {
+                method: 'GET',
+                headers: {
+                    'Authorization': 'Bearer ' + localStorage.getItem('jwtToken')
+                }
+            });
+
+            if (res.ok) {
+                const data = await res.json(); // [{ id: ..., keyword: ... }, ...]
+                const keywordList = document.getElementById('keywordList');
+                keywordList.style.display = 'block';
+
+                if (data.length === 0) {
+                    keywordList.innerHTML = `
+                    <li class="file-item">
+                        <div class="file-item__content">
+                            <span class="file-item__name">No keywords found.</span>
+                        </div>
+                    </li>
+                `;
+                } else {
+                    data.forEach(item => {
+                        keywordList.insertAdjacentHTML('beforeend', `
+                        <li class="file-item" data-id="${item.id}">
+                            <div class="file-item__content">
+                                <img class="file-item__icon" src="img/file-type-2.svg" alt="Icon" />
+                                <span class="file-item__name">${item.keyword}</span>
+                            </div>
+                            <img class="file-item__check" src="img/check.svg" alt="Check" />
+                        </li>
+                    `);
+                    });
+
+                    // 클릭 이벤트 추가
+                    document.querySelectorAll('.file-item').forEach(item => {
+                        item.addEventListener('click', function() {
+                            const id = this.getAttribute('data-id');
+                            window.location.href = `gallery-detail.html?id=${id}`;
+                        });
+                    });
+                }
+            } else {
+                console.error('Failed to load gallery. Status:', res.status);
+            }
+        } catch (err) {
+            console.error('Server error:', err);
+        }
+    }
+
+    window.addEventListener('DOMContentLoaded', loadGallery);
+</script>
+
+</body>
+</html>

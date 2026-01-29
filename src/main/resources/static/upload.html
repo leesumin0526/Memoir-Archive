@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="globals2.css" />
+    <link rel="stylesheet" href="styleguide.css" />
+    <link rel="stylesheet" href="style2.css" />
+    <title>Classifier Signup</title>
+</head>
+<body>
+<header style="background-color: #ED7440; padding: 10px 40px; display: flex; align-items: center; justify-content: space-between;">
+    <div style="font-size: 28px; font-weight: bold; color: white;">Memoir Archive</div>
+    <nav>
+        <button style="margin-right: 10px; padding: 8px 16px; font-size: 16px; border: none; background: white; color: #ED7440; border-radius: 4px; cursor: pointer;"
+                onclick="window.location.href='index.html'">Logout</button>
+        <button style="margin-right: 10px; padding: 8px 16px; font-size: 16px; border: none; background: white; color: #ED7440; border-radius: 4px; cursor: pointer;"
+                onclick="window.location.href='gallery.html'">Gallery</button>
+        <button style="padding: 8px 16px; font-size: 16px; border: none; background: white; color: #ED7440; border-radius: 4px; cursor: pointer;"
+                onclick="window.location.href='upload.html'">Upload</button>
+    </nav>
+</header>
+<main class="signup">
+    <div class="signup__container">
+        <div class="signup__background">
+            <div class="signup__ellipse"></div>
+        </div>
+        <img class="signup__subtract" src="img/subtract.svg" alt="Decorative subtract shape" />
+        <div class="signup__polygons">
+            <img class="signup__polygon signup__polygon--1" src="img/polygon-1.svg" alt="Decorative polygon 1" />
+            <img class="signup__polygon signup__polygon--2" src="img/polygon-2.svg" alt="Decorative polygon 2" />
+            <img class="signup__polygon signup__polygon--3" src="img/polygon-3.svg" alt="Decorative polygon 3" />
+        </div>
+        <h1 class="signup__title">Upload</h1>
+
+        <section class="file-upload">
+            <input type="file" id="fileInput" multiple style="display: none;" />
+            <div class="file-upload__dropzone" id="uploadArea">
+                <div class="file-upload__content">
+                    <div class="file-upload__icon">
+                        <img src="img/upload-cloud.svg" alt="Upload cloud icon" />
+                    </div>
+                    <h2 class="file-upload__heading">Drag & Drop</h2>
+                    <p class="file-upload__subheading">or select files from device</p>
+                </div>
+            </div>
+
+            <ul class="file-list" id="fileList" style="display: none;"></ul>
+
+            <button class="signup__button" type="button" id="nextButton">
+                <span class="signup__button-text">Next</span>
+            </button>
+        </section>
+    </div>
+</main>
+
+<script>
+    let uploadedFilenames = []; // 배열로 관리!
+
+    const fileInput = document.getElementById('fileInput');
+    const uploadArea = document.getElementById('uploadArea');
+    const fileList = document.getElementById('fileList');
+    const nextButton = document.getElementById('nextButton');
+    const jwtToken = localStorage.getItem('jwtToken');
+
+    uploadArea.addEventListener('click', () => {
+        fileInput.click();
+    });
+
+    fileInput.addEventListener('change', async function(e) {
+        const files = e.target.files;
+        if (!files.length) return;
+
+        const formData = new FormData();
+        let isMultiple = files.length > 1;
+
+        if (isMultiple) {
+            for (const file of files) {
+                formData.append('files', file); // 서버 다중 업로드 param
+            }
+        } else {
+            formData.append('file', files[0]);
+        }
+
+        try {
+            const res = await fetch(isMultiple
+                ? 'http://localhost:8080/api/images/upload-multiple'
+                : 'http://localhost:8080/api/images/upload', {
+                method: 'POST',
+                headers: {
+                    'Authorization': jwtToken ? 'Bearer ' + jwtToken : ''
+                },
+                body: formData
+            });
+
+            if (res.ok) {
+                let filenames = [];
+                if (isMultiple) {
+                    filenames = await res.json(); // List<String>
+                } else {
+                    const singleName = await res.text(); // String
+                    filenames = [singleName];
+                }
+
+                uploadedFilenames.push(...filenames); // 배열에 추가 (덮어쓰기 X)
+                fileList.style.display = 'block';
+
+                filenames.forEach(name => {
+                    fileList.insertAdjacentHTML('beforeend', `
+            <li class="file-item">
+                <div class="file-item__content">
+                    <img class="file-item__icon" src="img/file-type-2.svg" alt="File type icon" />
+                    <span class="file-item__name">${name}</span>
+                </div>
+                <img class="file-item__check" src="img/check.svg" alt="Check icon" />
+            </li>
+        `);
+                });
+            } else {
+                alert('업로드 실패! 상태 코드: ' + res.status);
+            }
+        } catch (err) {
+            console.error('업로드 중 오류:', err);
+            alert('서버 오류 발생: ' + err.message);
+        }
+    });
+
+    nextButton.addEventListener('click', async function() {
+        if (!uploadedFilenames.length) {
+            alert('먼저 파일을 업로드하세요.');
+            return;
+        }
+
+        try {
+            const res = await fetch(uploadedFilenames.length > 1
+                ? 'http://localhost:8080/api/images/analyze-multiple'
+                : 'http://localhost:8080/api/images/analyze', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': uploadedFilenames.length > 1 ? 'application/json' : 'application/x-www-form-urlencoded',
+                    'Authorization': jwtToken ? 'Bearer ' + jwtToken : ''
+                },
+                body: uploadedFilenames.length > 1
+                    ? JSON.stringify(uploadedFilenames) // multiple
+                    : new URLSearchParams({ filename: uploadedFilenames[0] }) // single
+            });
+
+            if (res.ok) {
+                alert('분석 완료! 결과 페이지로 이동합니다.');
+                window.location.href = 'result.html';
+            } else {
+                alert('분석 실패! 상태 코드: ' + res.status);
+            }
+        } catch (err) {
+            console.error('분석 중 오류:', err);
+            alert('서버 오류 발생: ' + err.message);
+        }
+    });
+</script>
+
+</body>
+</html>

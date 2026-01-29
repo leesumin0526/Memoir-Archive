@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="globals.css" />
+    <link rel="stylesheet" href="styleguide.css" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Signup Page</title>
+</head>
+<body>
+<main class="login"> <!-- 그대로 login -->
+    <div class="login-container"> <!-- 그대로 login-container -->
+        <div class="background-elements">
+            <div class="circle-element">
+                <div class="small-circle"></div>
+            </div>
+            <img class="subtract-element" src="img/subtract.svg" alt="Decorative subtract shape" />
+            <div class="polygon-group">
+                <img class="polygon polygon-1" src="img/polygon-1.svg" alt="Decorative polygon 1" />
+                <img class="polygon polygon-2" src="img/polygon-2.svg" alt="Decorative polygon 2" />
+                <img class="polygon polygon-3" src="img/polygon-3.svg" alt="Decorative polygon 3" />
+            </div>
+        </div>
+        <form class="login-form" id="loginForm" > <!-- 그대로 login-form -->
+            <h1 class="form-title">SIGN UP</h1> <!-- 제목만 SIGN UP -->
+            <div class="form-group">
+                <label for="username" class="form-label">Username</label>
+                <input type="text" id="username" name="username" class="form-input" required />
+            </div>
+            <div class="form-group">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" id="password" name="password" class="form-input" required />
+            </div>
+            <button type="submit" class="login-button">signup</button> <!-- 그대로 login-button -->
+        </form>
+    </div>
+</main>
+
+<script>
+    document.querySelector('.login-form').addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+
+        try {
+            const res = await fetch('http://localhost:8080/api/auth/signup', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+
+            if (res.ok) {
+                alert('회원가입 성공! 로그인 페이지로 이동합니다.');
+                window.location.href = 'index.html';
+            } else {
+                const errorText = await res.text();
+                alert('회원가입 실패: ' + errorText);
+            }
+        } catch (error) {
+            alert('오류 발생: ' + error.message);
+        }
+    });
+</script>
+
+</body>
+</html>

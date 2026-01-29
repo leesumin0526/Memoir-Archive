@@ -1,0 +1,479 @@
+.signup {
+    background-color: #27262c;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    width: 100%;
+}
+
+.signup .div {
+    background-color: var(--black);
+    overflow: hidden;
+    width: 1728px;
+    height: 1117px;
+    position: relative;
+}
+
+.signup .overlap {
+    position: absolute;
+    width: 914px;
+    height: 914px;
+    top: 102px;
+    left: -585px;
+    background-color: var(--praimery);
+    border-radius: 457px;
+}
+
+.signup .ellipse {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    top: 65px;
+    left: 703px;
+    background-color: var(--secendry);
+    border-radius: 38px;
+}
+
+.signup .subtract {
+    position: absolute;
+    width: 450px;
+    height: 352px;
+    top: 0;
+    left: 1278px;
+}
+
+.signup .overlap-group {
+    position: absolute;
+    width: 360px;
+    height: 314px;
+    top: 803px;
+    left: 1368px;
+}
+
+.signup .polygon {
+    position: absolute;
+    width: 281px;
+    height: 282px;
+    top: 0;
+    left: 0;
+}
+
+.signup .img {
+    position: absolute;
+    width: 254px;
+    height: 220px;
+    top: 94px;
+    left: 105px;
+}
+
+.signup .polygon-2 {
+    position: absolute;
+    width: 145px;
+    height: 128px;
+    top: 187px;
+    left: 214px;
+}
+
+.signup .group {
+    position: absolute;
+    width: 780px;
+    height: 72px;
+    top: 670px;
+    left: 474px;
+}
+
+.signup .progress-finish {
+    height: 72px;
+    background-color: #ffffff1a;
+    border-radius: 8px;
+}
+
+.signup .overlap-2 {
+    position: relative;
+    width: 782px;
+    height: 72px;
+}
+
+.signup .overlap-group-wrapper {
+    position: absolute;
+    width: 782px;
+    height: 72px;
+    top: 0;
+    left: 0;
+}
+
+.signup .overlap-group-2 {
+    position: relative;
+    width: 780px;
+    height: 72px;
+    background-color: #4044ed;
+}
+
+.signup .file-type {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    top: 16px;
+    left: 21px;
+}
+
+.signup .resume-pdf {
+    position: absolute;
+    top: 27px;
+    left: 85px;
+    font-family: "SF Pro-Regular", Helvetica;
+    font-weight: 400;
+    color: #ffffff;
+    font-size: 16px;
+    letter-spacing: 0;
+    line-height: normal;
+    white-space: nowrap;
+}
+
+.signup .check {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    top: 22px;
+    left: 721px;
+}
+
+.signup .progress-finish-wrapper {
+    position: absolute;
+    width: 780px;
+    height: 72px;
+    top: 761px;
+    left: 474px;
+}
+
+.signup .overlap-3 {
+    position: absolute;
+    width: 780px;
+    height: 72px;
+    top: 852px;
+    left: 475px;
+}
+
+.signup .div-wrapper {
+    position: absolute;
+    width: 780px;
+    height: 72px;
+    top: 0;
+    left: 0;
+}
+
+.signup .check-wrapper {
+    position: relative;
+    height: 72px;
+    background-color: #ffffff1a;
+    border-radius: 8px;
+}
+
+.signup .text-wrapper {
+    position: absolute;
+    height: 51px;
+    top: 12px;
+    left: 360px;
+    font-family: "Anek Devanagari-Regular", Helvetica;
+    font-weight: 400;
+    color: var(--secendry);
+    font-size: 30px;
+    text-align: center;
+    letter-spacing: 0;
+    line-height: normal;
+}
+
+.signup .overlap-wrapper {
+    position: absolute;
+    width: 780px;
+    height: 302px;
+    top: 332px;
+    left: 474px;
+}
+
+.signup .group-wrapper {
+    position: relative;
+    width: 782px;
+    height: 304px;
+    top: -1px;
+    left: -1px;
+    background-image: url(./img/rectangle-1.svg);
+    background-size: 100% 100%;
+}
+
+.signup .group-2 {
+    position: relative;
+    width: 264px;
+    height: 199px;
+    top: 52px;
+    left: 261px;
+}
+
+.signup .drag-drop {
+    position: absolute;
+    top: 120px;
+    left: 44px;
+    font-family: "SF Pro-Semibold", Helvetica;
+    font-weight: 400;
+    color: #ffffff;
+    font-size: 32px;
+    text-align: center;
+    letter-spacing: 0;
+    line-height: normal;
+    white-space: nowrap;
+}
+
+.signup .p {
+    position: absolute;
+    top: 170px;
+    left: 0;
+    font-family: "SF Pro-Regular", Helvetica;
+    font-weight: 400;
+    color: #ffffff4c;
+    font-size: 24px;
+    text-align: center;
+    letter-spacing: 0;
+    line-height: normal;
+}
+
+.signup .upload-cloud {
+    position: absolute;
+    width: 104px;
+    height: 104px;
+    top: 0;
+    left: 79px;
+}
+
+.signup .group-3 {
+    position: absolute;
+    width: 100px;
+    height: 83px;
+    top: 11px;
+    left: 2px;
+}
+
+.signup .text-wrapper-2 {
+    position: absolute;
+    top: 186px;
+    left: 474px;
+    font-family: var(--titel-font-family);
+    font-weight: var(--titel-font-weight);
+    color: var(--withe);
+    font-size: var(--titel-font-size);
+    letter-spacing: var(--titel-letter-spacing);
+    line-height: var(--titel-line-height);
+    font-style: var(--titel-font-style);
+}
+/* Inject original CSS here */
+
+.signup {
+    background-color: var(--black);
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.signup__container {
+    max-width: 1728px;
+    width: 100%;
+    height: 1117px;
+    position: relative;
+    overflow: hidden;
+}
+
+.signup__background {
+    position: absolute;
+    width: 914px;
+    height: 914px;
+    top: 102px;
+    left: -585px;
+    background-color: var(--praimery);
+    border-radius: 50%;
+}
+
+.signup__ellipse {
+    position: absolute;
+    width: 76px;
+    height: 76px;
+    top: 65px;
+    left: 703px;
+    background-color: var(--secendry);
+    border-radius: 50%;
+}
+
+.signup__subtract {
+    position: absolute;
+    width: 450px;
+    height: 352px;
+    top: 0;
+    right: 0;
+}
+
+.signup__polygons {
+    position: absolute;
+    width: 360px;
+    height: 314px;
+    bottom: 0;
+    right: 0;
+}
+
+.signup__polygon {
+    position: absolute;
+}
+
+.signup__polygon--1 {
+    width: 281px;
+    height: 282px;
+    top: 0;
+    left: 0;
+}
+
+.signup__polygon--2 {
+    width: 254px;
+    height: 220px;
+    top: 94px;
+    left: 105px;
+}
+
+.signup__polygon--3 {
+    width: 145px;
+    height: 128px;
+    bottom: 0;
+    right: 0;
+}
+
+.signup__title {
+    position: absolute;
+    top: 186px;
+    left: 474px;
+    font-family: var(--titel-font-family);
+    font-weight: var(--titel-font-weight);
+    color: var(--graye);
+    font-size: var(--titel-font-size);
+    letter-spacing: var(--titel-letter-spacing);
+    line-height: var(--titel-line-height);
+    font-style: var(--titel-font-style);
+}
+
+.file-upload {
+    position: absolute;
+    width: 780px;
+    left: 474px;
+    top: 332px;
+}
+
+.file-upload__dropzone {
+    width: 100%;
+    height: 302px;
+    border: 1px dashed var(--graye);
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 36px;
+}
+
+.file-upload__content {
+    text-align: center;
+}
+
+.file-upload__icon {
+    width: 104px;
+    height: 104px;
+    margin: 0 auto 16px;
+}
+
+.file-upload__heading {
+    font-family: "SF Pro-Semibold", Helvetica;
+    font-weight: 600;
+    color: var(--graye);
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.file-upload__subheading {
+    font-family: "SF Pro-Regular", Helvetica;
+    font-weight: 400;
+    color: var(--graye);
+    font-size: 24px;
+}
+
+.file-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 19px;
+}
+
+.file-item {
+    background-color: var(--praimery);
+    border-radius: 8px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 21px;
+    margin-bottom: 19px;
+}
+
+.file-item__content {
+    display: flex;
+    align-items: center;
+}
+
+.file-item__icon {
+    width: 40px;
+    height: 40px;
+    margin-right: 24px;
+}
+
+.file-item__name {
+    font-family: "SF Pro-Regular", Helvetica;
+    font-weight: 400;
+    color: var(--withe);
+    font-size: 16px;
+}
+
+.file-item__check {
+    width: 32px;
+    height: 32px;
+}
+
+.signup__button {
+    width: 100%;
+    height: 72px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.signup__button-text {
+    font-family: "Anek Devanagari-Regular", Helvetica;
+    font-weight: 400;
+    color: var(--secendry);
+    font-size: 30px;
+}
+
+.signup__button-icon {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    right: 29px;
+}
+
+.gallery-button {
+    background-color: #ED7440;
+    color: white;
+    width: 100%;
+    padding: 12px 0;
+    margin-top: 10px; /* Next 버튼과 간격 */
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+}

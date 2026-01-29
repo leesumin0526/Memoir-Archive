@@ -1,0 +1,438 @@
+.result {
+    background-color: #27262c;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    width: 100%;
+}
+
+.result .div {
+    background-color: var(--black);
+    overflow: hidden;
+    width: 1728px;
+    height: 1117px;
+    position: relative;
+}
+
+.result .overlap {
+    position: absolute;
+    width: 914px;
+    height: 914px;
+    top: 102px;
+    left: -585px;
+    background-color: var(--praimery);
+    border-radius: 457px;
+}
+
+.result .ellipse {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    top: 65px;
+    left: 703px;
+    background-color: var(--secendry);
+    border-radius: 38px;
+}
+
+.result .overlap-group {
+    position: absolute;
+    width: 1335px;
+    height: 494px;
+    top: 0;
+    left: 393px;
+}
+
+.result .subtract {
+    position: absolute;
+    width: 450px;
+    height: 352px;
+    top: 0;
+    left: 885px;
+}
+
+.result .overlap-2 {
+    position: absolute;
+    width: 941px;
+    height: 195px;
+    top: 299px;
+    left: 0;
+}
+
+.result .group {
+    position: absolute;
+    width: 465px;
+    height: 128px;
+    top: 0;
+    left: 239px;
+}
+
+.result .text-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-family: var(--titel-font-family);
+    font-weight: var(--titel-font-weight);
+    color: var(--withe);
+    font-size: var(--titel-font-size);
+    letter-spacing: var(--titel-letter-spacing);
+    line-height: var(--titel-line-height);
+    font-style: var(--titel-font-style);
+}
+
+.result .p {
+    position: absolute;
+    height: 68px;
+    top: 127px;
+    left: 0;
+    font-family: "Anek Devanagari-Regular", Helvetica;
+    font-weight: 400;
+    color: var(--secendry);
+    font-size: 40px;
+    text-align: center;
+    letter-spacing: 0;
+    line-height: normal;
+}
+
+.result .overlap-group-2 {
+    position: absolute;
+    width: 360px;
+    height: 314px;
+    top: 803px;
+    left: 1368px;
+}
+
+.result .polygon {
+    position: absolute;
+    width: 281px;
+    height: 282px;
+    top: 0;
+    left: 0;
+}
+
+.result .img {
+    position: absolute;
+    width: 254px;
+    height: 220px;
+    top: 94px;
+    left: 105px;
+}
+
+.result .polygon-2 {
+    position: absolute;
+    width: 145px;
+    height: 128px;
+    top: 187px;
+    left: 214px;
+}
+
+.result .frame {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 239px;
+    position: absolute;
+    top: 651px;
+    left: 597px;
+    background-color: var(--praimery);
+}
+
+.result .text-wrapper-2 {
+    position: relative;
+    width: fit-content;
+    margin-top: -1.00px;
+    font-family: "Anek Devanagari-Regular", Helvetica;
+    font-weight: 400;
+    color: var(--withe);
+    font-size: 24px;
+    letter-spacing: 0;
+    line-height: normal;
+}
+/* Inject original CSS here */
+
+.result {
+    background-color: #27262c;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.result-container {
+    background-color: var(--black);
+    width: 100%;
+    max-width: 1728px;
+    min-height: 1117px;
+    position: relative;
+}
+
+.background-circle {
+    position: absolute;
+    width: 914px;
+    height: 914px;
+    top: 102px;
+    left: -585px;
+    background-color: var(--praimery);
+    border-radius: 50%;
+}
+
+.small-circle {
+    position: absolute;
+    width: 76px;
+    height: 76px;
+    top: 65px;
+    left: 703px;
+    background-color: var(--secendry);
+    border-radius: 50%;
+}
+
+.content-wrapper {
+    position: absolute;
+    width: 1335px;
+    height: 494px;
+    top: 0;
+    right: 0;
+}
+
+.decorative-shape {
+    position: absolute;
+    width: 450px;
+    height: 352px;
+    top: 0;
+    right: 0;
+}
+
+.result-content {
+    position: absolute;
+    width: 941px;
+    top: 299px;
+    left: 0;
+    text-align: center;
+}
+
+.result-title {
+    font-family: var(--titel-font-family);
+    font-weight: var(--titel-font-weight);
+    color: var(--graye);
+    font-size: var(--titel-font-size);
+    letter-spacing: var(--titel-letter-spacing);
+    line-height: var(--titel-line-height);
+    font-style: var(--titel-font-style);
+    margin-bottom: 50px;
+}
+
+.result-description {
+    font-family: "Anek Devanagari-Regular", Helvetica;
+    font-weight: 400;
+    color: var(--graye);
+    font-size: 15px;
+    letter-spacing: 0;
+    line-height: 1.7;
+}
+
+.decorative-shapes {
+    position: absolute;
+    width: 360px;
+    height: 314px;
+    bottom: 0;
+    right: 0;
+}
+
+.shape-1 {
+    position: absolute;
+    width: 281px;
+    height: 282px;
+    top: 0;
+    left: 0;
+}
+
+.shape-2 {
+    position: absolute;
+    width: 254px;
+    height: 220px;
+    top: 94px;
+    left: 105px;
+}
+
+.shape-3 {
+    position: absolute;
+    width: 145px;
+    height: 128px;
+    bottom: 0;
+    right: 0;
+}
+
+.retry-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 239px;
+    position: absolute;
+    top: 700px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--praimery);
+    border: none;
+    cursor: pointer;
+    font-family: "Anek Devanagari-Regular", Helvetica;
+    font-weight: 400;
+    color: var(--withe);
+    font-size: 24px;
+    letter-spacing: 0;
+    line-height: normal;
+    transition: background-color 0.3s ease;
+}
+
+.retry-button:hover,
+.retry-button:focus {
+    background-color: #3338b8;
+}
+
+@media (max-width: 1200px) {
+    .result-container {
+        height: auto;
+        padding: 50px 20px;
+    }
+
+    .background-circle,
+    .decorative-shapes,
+    .decorative-shape {
+        display: none;
+    }
+
+    .content-wrapper,
+    .result-content {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+
+    .result-title {
+        font-size: 64px;
+    }
+
+    .result-description {
+        font-size: 24px;
+    }
+
+    .retry-button {
+        position: static;
+        margin-top: 40px;
+        transform: none;
+        padding: 15px 100px;
+    }
+}
+
+.logout-link {
+    position: absolute;
+    top: 750px; /* retry-button의 top(700px)보다 아래로 */
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 20px;
+    text-align: center;
+}
+
+.logout-text {
+    font-family: "Anek Devanagari-Regular", Helvetica;
+    font-weight: 400;
+    color: var(--secendry);
+    font-size: 24px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.logout-text:hover {
+    color: lighten(var(--secendry), 10%);
+}
+.file-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 19px;
+}
+
+.file-item {
+    background-color: var(--praimery);
+    border-radius: 8px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 21px;
+    margin-bottom: 19px;
+}
+
+.file-item__content {
+    display: flex;
+    align-items: center;
+}
+
+.file-item__icon {
+    width: 40px;
+    height: 40px;
+    margin-right: 24px;
+}
+
+.file-item__name {
+    font-family: "SF Pro-Regular", Helvetica;
+    font-weight: 400;
+    color: var(--withe);
+    font-size: 16px;
+}
+
+.file-item__check {
+    width: 32px;
+    height: 32px;
+}
+
+.signup__button {
+    width: 100%;
+    height: 72px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.signup__button-text {
+    font-family: "Anek Devanagari-Regular", Helvetica;
+    font-weight: 400;
+    color: var(--secendry);
+    font-size: 30px;
+}
+
+.signup__button-icon {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    right: 29px;
+}
+
+.gallery-button {
+    background-color: #ED7440;
+    color: white;
+    width: 100%;
+    padding: 12px 0;
+    margin-top: 10px; /* Next 버튼과 간격 */
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.login-button {
+    display: block;
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--praimery);
+    border: none;
+    color: var(--withe);
+    font-family: "IRANSansXFaNum-Regular", Helvetica;
+    font-size: 24px;
+    font-weight: 400;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}

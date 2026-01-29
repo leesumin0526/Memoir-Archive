@@ -1,0 +1,20 @@
+:root {
+    --praimery: #ED7440;  /* 버튼 색상 */
+    --secendry: #ffcd93;  /* signup-link 색상 */
+    --withe: #FFFFFF;     /* 흰색 */
+    --graye: #000000;     /* input underline도 흰색으로 */
+    --black: #FEFEFE;     /* 배경색 */
+    --titel-font-family: "Afacad", Helvetica;
+    --titel-font-weight: 400;
+    --titel-font-size: 96px;
+    --titel-letter-spacing: 0px;
+    --titel-line-height: normal;
+    --titel-font-style: normal;
+    --subtitel-font-family: "Anek Devanagari", Helvetica;
+    --subtitel-font-weight: 400;
+    --subtitel-font-size: 24px;
+    --subtitel-letter-spacing: 0px;
+    --subtotitel-line-height: normal;
+    --subtitel-font-style: normal;
+}
+

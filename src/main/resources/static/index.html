@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="globals.css" />
+    <link rel="stylesheet" href="styleguide.css" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Login Page</title>
+</head>
+<body>
+<main class="login">
+    <div class="login-container">
+        <div class="background-elements">
+            <div class="circle-element">
+                <div class="small-circle"></div>
+            </div>
+            <img class="subtract-element" src="img/subtract.svg" alt="Decorative subtract shape" />
+            <div class="polygon-group">
+                <img class="polygon polygon-1" src="img/polygon-1.svg" alt="Decorative polygon 1" />
+                <img class="polygon polygon-2" src="img/polygon-2.svg" alt="Decorative polygon 2" />
+                <img class="polygon polygon-3" src="img/polygon-3.svg" alt="Decorative polygon 3" />
+            </div>
+        </div>
+        <form class="login-form" id="loginForm">
+            <h1 class="form-title">LOGIN</h1>
+            <div class="form-group">
+                <label for="username" class="form-label">Username</label>
+                <input type="text" id="username" name="username" class="form-input" required />
+            </div>
+            <div class="form-group">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" id="password" name="password" class="form-input" required />
+            </div>
+            <button type="submit" class="login-button">login</button>
+            <p class="signup-link">
+                <a href="signup.html" class="signup-text">Sign Up</a>
+            </p>
+        </form>
+    </div>
+</main>
+<hr class="section-divider">
+<footer class="page-footer">
+    &copy; 2025 LeeSuMin. All rights reserved.
+</footer>
+
+<script>
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+
+        try {
+            const res = await fetch('http://localhost:8080/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+
+            if (res.ok) {
+                const data = await res.json();
+                localStorage.setItem('jwtToken', data.token);
+                alert('로그인 성공! 업로드 페이지로 이동합니다.');
+                window.location.href = 'upload.html';
+            } else {
+                alert('로그인 실패. 아이디 또는 비밀번호를 확인하세요.');
+            }
+        } catch (error) {
+            console.error('로그인 요청 중 오류:', error);
+            alert('서버 오류가 발생했습니다.');
+        }
+    });
+</script>
+</body>
+</html>

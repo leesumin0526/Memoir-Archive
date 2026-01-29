@@ -1,0 +1,353 @@
+.login {
+    background-color: #27262c;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    width: 100%;
+}
+
+.login .div {
+    background-color: var(--black);
+    overflow: hidden;
+    width: 1728px;
+    height: 1117px;
+    position: relative;
+}
+
+.login .overlap {
+    position: absolute;
+    width: 914px;
+    height: 914px;
+    top: 102px;
+    left: -585px;
+    background-color: var(--praimery);
+    border-radius: 457px;
+}
+
+.login .ellipse {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    top: 65px;
+    left: 703px;
+    background-color: var(--secendry);
+    border-radius: 38px;
+}
+
+.login .subtract {
+    position: absolute;
+    width: 450px;
+    height: 352px;
+    top: 0;
+    left: 1278px;
+}
+
+.login .overlap-group {
+    position: absolute;
+    width: 360px;
+    height: 314px;
+    top: 803px;
+    left: 1368px;
+}
+
+.login .polygon {
+    position: absolute;
+    width: 281px;
+    height: 282px;
+    top: 0;
+    left: 0;
+}
+
+.login .img {
+    position: absolute;
+    width: 254px;
+    height: 220px;
+    top: 94px;
+    left: 105px;
+}
+
+.login .polygon-2 {
+    position: absolute;
+    width: 145px;
+    height: 128px;
+    top: 187px;
+    left: 214px;
+}
+
+.login .line {
+    top: 557px;
+    position: absolute;
+    width: 531px;
+    height: 2px;
+    left: 599px;
+}
+
+.login .line-2 {
+    top: 657px;
+    position: absolute;
+    width: 531px;
+    height: 2px;
+    left: 599px;
+}
+
+.login .text-wrapper {
+    position: absolute;
+    top: 288px;
+    left: 599px;
+    font-family: var(--titel-font-family);
+    font-size: var(--titel-font-size);
+    font-weight: var(--titel-font-weight);
+    color: var(--withe);
+    letter-spacing: var(--titel-letter-spacing);
+    line-height: var(--titel-line-height);
+    font-style: var(--titel-font-style);
+}
+
+.login .text-wrapper-2 {
+    position: absolute;
+    top: 512px;
+    left: 599px;
+    font-family: var(--subtitel-font-family);
+    font-weight: var(--subtitel-font-weight);
+    color: var(--graye);
+    font-size: var(--subtitel-font-size);
+    letter-spacing: var(--subtitel-letter-spacing);
+    line-height: var(--subtitel-line-height);
+    font-style: var(--subtitel-font-style);
+}
+
+.login .text-wrapper-3 {
+    position: absolute;
+    top: 612px;
+    left: 599px;
+    font-family: var(--subtitel-font-family);
+    font-weight: var(--subtitel-font-weight);
+    color: var(--graye);
+    font-size: var(--subtitel-font-size);
+    letter-spacing: var(--subtitel-letter-spacing);
+    line-height: var(--subtitel-line-height);
+    font-style: var(--subtitel-font-style);
+}
+
+.login .frame {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 239px;
+    position: absolute;
+    top: 723px;
+    left: 599px;
+    background-color: var(--praimery);
+}
+
+.login .text-wrapper-4 {
+    position: relative;
+    width: fit-content;
+    margin-top: -1.00px;
+    font-family: "IRANSansXFaNum-Regular", Helvetica;
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--withe);
+    letter-spacing: 0;
+    line-height: normal;
+}
+
+.login .text-wrapper-5 {
+    position: absolute;
+    top: 792px;
+    left: 826px;
+    font-family: "Anek Devanagari-Regular", Helvetica;
+    font-weight: 400;
+    color: var(--secendry);
+    font-size: 24px;
+    letter-spacing: 0;
+    line-height: normal;
+}
+/* Inject original CSS here */
+
+.login {
+    background-color: #27262c;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.login-container {
+    background-color: var(--black);
+    overflow: hidden;
+    width: 100%;
+    max-width: 1728px;
+    height: 1117px;
+    position: relative;
+}
+
+.background-elements {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+}
+
+.circle-element {
+    position: absolute;
+    width: 914px;
+    height: 914px;
+    top: 102px;
+    left: -585px;
+    background-color: var(--praimery);
+    border-radius: 50%;
+}
+
+.small-circle {
+    position: absolute;
+    width: 76px;
+    height: 76px;
+    top: 65px;
+    left: 703px;
+    background-color: var(--secendry);
+    border-radius: 50%;
+}
+
+.subtract-element {
+    position: absolute;
+    width: 450px;
+    height: 352px;
+    top: 0;
+    right: 0;
+}
+
+.polygon-group {
+    position: absolute;
+    width: 360px;
+    height: 314px;
+    bottom: 0;
+    right: 0;
+}
+
+.polygon {
+    position: absolute;
+}
+
+.polygon-1 {
+    width: 281px;
+    height: 282px;
+    top: 0;
+    left: 0;
+}
+
+.polygon-2 {
+    width: 254px;
+    height: 220px;
+    top: 94px;
+    left: 105px;
+}
+
+.polygon-3 {
+    width: 145px;
+    height: 128px;
+    bottom: 0;
+    right: 0;
+}
+
+.login-form {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    max-width: 531px;
+}
+
+.form-title {
+    font-family: var(--titel-font-family);
+    font-size: var(--titel-font-size);
+    font-weight: var(--titel-font-weight);
+    color: var(--graye);
+    letter-spacing: var(--titel-letter-spacing);
+    line-height: var(--titel-line-height);
+    font-style: var(--titel-font-style);
+    margin-bottom: 2rem;
+}
+
+.form-group {
+    margin-bottom: 2rem;
+}
+
+.form-label {
+    display: block;
+    font-family: var(--subtitel-font-family);
+    font-weight: var(--subtitel-font-weight);
+    color: var(--graye);
+    font-size: var(--subtitel-font-size);
+    letter-spacing: var(--subtitel-letter-spacing);
+    line-height: var(--subtitel-line-height);
+    font-style: var(--subtitel-font-style);
+    margin-bottom: 0.5rem;
+}
+
+.form-input {
+    width: 100%;
+    padding: 0.5rem 0;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--graye);
+    color: var(--graye);
+    font-size: var(--subtitel-font-size);
+    outline: none;
+}
+
+.login-button {
+    display: block;
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--praimery);
+    border: none;
+    color: var(--withe);
+    font-family: "IRANSansXFaNum-Regular", Helvetica;
+    font-size: 24px;
+    font-weight: 400;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.login-button:hover {
+    background-color: darken(var(--praimery), 10%);
+}
+
+.signup-link {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.signup-text {
+    font-family: "Anek Devanagari-Regular", Helvetica;
+    font-weight: 400;
+    color: var(--secendry);
+    font-size: 24px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.signup-text:hover {
+    color: lighten(var(--secendry), 10%);
+}
+.page-footer {
+    text-align: center;
+    padding-bottom: 30px;
+    font-size: 12px;
+    color: #8ecae6;
+}
+
+.section-divider {
+    border: none;
+    height: 1px;
+    background-color: #444;  /* 선 색상 */
+    margin: 30px auto;
+    width: 80%;  /* 너비는 전체의 80% */
+}
+
